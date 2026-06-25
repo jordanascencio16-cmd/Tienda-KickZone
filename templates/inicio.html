@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KICKZONE — Premium Sneakers</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+    --negro-absoluto: #000000;
+    --negro-suave: #0d0d0d;
+    --negro-tarjeta: #141414;
+    --color-primario: #FFFFFF;
+    --color-oscuro: #E6E6E6;
+    --color-claro: #FFFFFF;
+    --texto-blanco: #F5F5F5;
+    --texto-gris: #A0A0A0;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { 
+    background-color: var(--negro-absoluto); 
+    color: var(--texto-blanco); 
+    font-family: 'Montserrat', sans-serif; 
+    overflow-x: hidden; 
+}
+
+/* HEADER */
+header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 46, 99, 0.2);
+}
+.logo { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; letter-spacing: 2px; color: var(--texto-blanco); }
+.logo span { color: var(--color-primario); }
+
+.btn-carrito {
+    background: var(--color-primario); border: none;
+    color: #000; padding: 0.8rem 1.8rem; 
+    font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 800; 
+    letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s ease; border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+.btn-carrito:hover { background: var(--color-claro); transform: translateY(-2px); }
+
+/* HERO */
+.hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 6rem 5% 2rem; position: relative; overflow: hidden;
+}
+.hero-bg-glow {
+    position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255, 46, 99, 0.15) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 0; pointer-events: none;
+}
+.hero-content {
+    text-align: center; position: relative; z-index: 1; max-width: 900px;
+    background: #ffffff; padding: 4rem; border-radius: 40px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.hero-tag {
+    display: inline-block; background: rgba(0, 0, 0, 0.08);
+    color: #111; padding: 0.5rem 1.5rem; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1.5rem;
+}
+.hero h1 {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.9; letter-spacing: 2px; margin-bottom: 1.5rem;
+    color: #111;
+}
+.hero h1 span { color: #111; }
+.hero p {
+    font-size: 1.1rem; color: #555; font-weight: 400;
+    margin-bottom: 2.5rem; line-height: 1.6;
+}
+.btn-cta {
+    background: #111; color: #fff; 
+    border: 2px solid #111; padding: 1rem 3rem;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; text-decoration: none; border-radius: 30px;
+    transition: all 0.3s; display: inline-block;
+}
+.btn-cta:hover { background: #333; border-color: #333; }
+
+/* ANIMACION LINEAS HERO */
+.hero-content { overflow: hidden; }
+.linea-speed {
+    position: absolute;
+    width: 3px;
+    background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.12), transparent);
+    top: -100%; 
+    animation: bajar linear infinite;
+    pointer-events: none; z-index: 0;
+    border-radius: 2px;
+}
+@keyframes bajar {
+    0%   { transform: translateY(-100%); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(900px); opacity: 0; }
+}
+
+/* CATALOGO */
+.seccion-catalogo { padding: 5rem 5%; max-width: 1400px; margin: 0 auto; }
+.cat-filtros { display: flex; justify-content: center; gap: 1rem; margin-bottom: 4rem; flex-wrap: wrap; }
+.marca-btn {
+    background: var(--negro-tarjeta); color: var(--texto-gris);
+    border: 1px solid #333; padding: 0.8rem 2.5rem;
+    font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; border-radius: 30px;
+}
+.marca-btn.activa, .marca-btn:hover {
+    color: #000; background: var(--color-primario); border-color: var(--color-primario);
+}
+
+.grid-productos {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 3rem 2rem;
+}
+.producto-card { transition: transform 0.4s ease; }
+
+.producto-img-wrapper {
+    background: var(--negro-tarjeta); aspect-ratio: 1/1;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; cursor: pointer; position: relative;
+    border-radius: 40px;
+    border: 2px solid transparent; transition: all 0.3s ease;
+    padding: 0;
+}
+.producto-img-wrapper img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.producto-img-wrapper:hover {
+    border-color: var(--color-primario);
+    box-shadow: 0 15px 35px rgba(255, 255, 255, 0.1);
+}
+.producto-img-wrapper:hover img { transform: scale(1.08); }
+.tag-clic {
+    position: absolute; bottom: 1.5rem; background: var(--color-primario);
+    color: #000; font-size: 0.7rem; font-weight: 800;
+    padding: 0.5rem 1.2rem; border-radius: 20px; letter-spacing: 1px;
+    opacity: 0; transform: translateY(15px); transition: all 0.3s ease;
+}
+.producto-img-wrapper:hover .tag-clic { opacity: 1; transform: translateY(0); }
+
+.producto-info { padding-top: 1.5rem; text-align: center; }
+.producto-marca { font-size: 0.7rem; letter-spacing: 3px; color: var(--color-primario); text-transform: uppercase; margin-bottom: 0.5rem; font-weight: 700; }
+.producto-nombre { font-size: 1.1rem; font-weight: 500; margin-bottom: 0.5rem; }
+.producto-precio { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--texto-blanco); letter-spacing: 1px; }
+
+/* MODAL */
+.modal-ver {
+    position: fixed; inset: 0; z-index: 4000; display: none;
+    align-items: center; justify-content: center;
+}
+.modal-ver.abierto { display: flex; }
+.modal-bg { position: absolute; inset: 0; background: rgba(0,0,0,0.9); backdrop-filter: blur(5px); }
+.modal-contenido {
+    position: relative; z-index: 10; background: var(--negro-tarjeta);
+    width: 900px; max-width: 95vw; display: flex; 
+    border: 1px solid var(--color-oscuro);
+    border-radius: 30px; overflow: hidden;
+    box-shadow: 0 25px 60px rgba(255, 255, 255, 0.05);
+    animation: zoomIn 0.3s ease;
+}
+@keyframes zoomIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+.modal-izq { width: 50%; background: #0a0a0a; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.modal-izq img { width: 100%; height: 100%; object-fit: cover; }
+
+.modal-der { width: 50%; padding: 3rem; display: flex; flex-direction: column; justify-content: center; position: relative; }
+
+.btn-cerrar-modal {
+    position: absolute; top: 1.5rem; right: 1.5rem; 
+    background: var(--negro-suave); border: 1px solid rgba(255,255,255,0.2);
+    color: var(--texto-blanco); font-size: 1.2rem; cursor: pointer; 
+    width: 40px; height: 40px; border-radius: 50%; display: flex;
+    align-items: center; justify-content: center; transition: all 0.3s;
+    z-index: 50; 
+}
+.btn-cerrar-modal:hover { background: var(--color-primario); color: #000; border-color: var(--color-primario); }
+
+.m-marca { font-size: 0.8rem; letter-spacing: 4px; color: var(--color-primario); text-transform: uppercase; margin-bottom: 0.5rem; font-weight: 700;}
+.m-nombre { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; line-height: 1; letter-spacing: 1px; margin-bottom: 0.5rem; }
+.m-precio { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--texto-blanco); margin-bottom: 2rem; }
+
+.m-tallas-txt { font-size: 0.75rem; letter-spacing: 2px; color: var(--texto-gris); text-transform: uppercase; margin-bottom: 1rem; }
+.tallas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.8rem; margin-bottom: 2rem; }
+.btn-talla {
+    background: transparent; border: 1px solid #333; color: var(--texto-blanco);
+    padding: 0.8rem 0; font-family: 'Montserrat', sans-serif; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; border-radius: 10px;
+}
+.btn-talla:hover { border-color: var(--color-primario); color: var(--color-primario); }
+.btn-talla.seleccionada { background: var(--color-primario); color: #000; border-color: var(--color-primario); }
+
+.cantidad-box {
+    display: flex; align-items: center; justify-content: center;
+    gap: 18px; margin-bottom: 20px;
+}
+.btn-cantidad {
+    width: 50px; height: 50px; border: none; border-radius: 12px;
+    background: #2b2b2b; color: white; font-size: 24px;
+    cursor: pointer; transition: 0.3s;
+}
+.btn-cantidad:hover { background: var(--color-primario); color: #000; }
+#cantidad-valor { font-size: 24px; font-weight: 700; min-width: 30px; text-align: center; }
+
+.btn-agregar-def {
+    background: var(--color-primario); color: #000; border: none;
+    padding: 1.2rem; width: 100%; font-family: 'Montserrat', sans-serif; font-size: 0.9rem;
+    font-weight: 800; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; border-radius: 15px;
+}
+.btn-agregar-def:hover { background: var(--color-claro); transform: translateY(-2px); }
+
+/* LAYOUT CATALOGO + CARRITO */
+.catalogo-layout {
+    display: flex; gap: 2rem; align-items: flex-start;
+    max-width: 1400px; margin: 0 auto; padding: 5rem 5%;
+}
+.catalogo-izq { flex: 1; min-width: 0; }
+.cat-filtros { display: flex; justify-content: center; gap: 1rem; margin-bottom: 4rem; flex-wrap: wrap; }
+
+/* CARRITO FIJO A LA DERECHA */
+.carrito-panel {
+    width: 360px; flex-shrink: 0;
+    background: var(--negro-suave); border: 1px solid #222;
+    border-radius: 24px; overflow: hidden;
+    position: sticky; top: 100px;
+    display: flex; flex-direction: column;
+    max-height: calc(100vh - 120px);
+}
+.c-header { padding: 1.5rem 2rem; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center; }
+.c-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--color-primario); letter-spacing: 2px; }
+.btn-cerrar-carrito { display: none; }
+.c-items { flex: 1; overflow-y: auto; padding: 1.5rem; }
+.c-vacio { text-align: center; color: var(--texto-gris); font-size: 0.85rem; padding: 2rem 0; }
+.c-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #222; }
+.c-item img { width: 70px; height: 70px; object-fit: cover; background: var(--negro-tarjeta); border-radius: 12px; }
+.c-item-info { flex: 1; }
+.c-item-nombre { font-weight: 600; font-size: 0.85rem; margin-bottom: 0.3rem; }
+.c-item-precio { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; color: var(--color-primario); }
+.c-footer { padding: 1.5rem; background: var(--negro-tarjeta); border-top: 1px solid #222; }
+.c-total { display: flex; justify-content: space-between; margin-bottom: 1.5rem; font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; }
+.form-pago input {
+    width: 100%; background: var(--negro-absoluto); border: 1px solid #333;
+    color: var(--texto-blanco); padding: 0.9rem; margin-bottom: 0.8rem;
+    font-family: 'Montserrat', sans-serif; outline: none; border-radius: 10px; font-size: 0.85rem;
+}
+.form-pago input:focus { border-color: var(--color-primario); }
+
+/* TOAST Y LOADING */
+.toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--color-primario); color: #000; padding: 1rem 2rem; font-weight: 700; letter-spacing: 1px; transform: translateX(150%); transition: transform 0.3s; z-index: 9999; border-radius: 10px; }
+.toast.visible { transform: translateX(0); }
+.loading { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 9999; display: none; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 3rem; letter-spacing: 5px; color: var(--color-primario); }
+.loading.visible { display: flex; }
+
+@media(max-width: 800px) {
+    header { padding: 1rem 5%; }
+    .hero-content { padding: 2rem; }
+    .modal-contenido { flex-direction: column; max-height: 90vh; overflow-y: auto; border-radius: 20px; }
+    .modal-izq { padding: 0; height: 300px; }
+    .modal-izq, .modal-der { width: 100%; }
+    .btn-cerrar-modal { top: 1rem; right: 1rem; background: rgba(0,0,0,0.8); }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">KICK<span>ZONE</span></div>
+    <button class="btn-carrito" onclick="window.abrirCarrito()">Carrito <span id="cart-count">(0)</span></button>
+</header>
+
+<section class="hero">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-content">
+        <span class="hero-tag">Sneaker Shop</span>
+        <h1><span>TU PRÓXIMO PAR</span> TE ESPERA.</h1>
+        <p>Encuentra tu par perfecto para dejar tu huella con estilo en nuestra tienda, sneaker shop, zapatillas de gran calidad.</p>
+        <a href="#catalogo" class="btn-cta">Ver Catálogo</a>
+    </div>
+</section>
+
+<script>
+// Generar lineas de velocidad en el hero
+(function() {
+    const contenido = document.querySelector('.hero-content');
+    for (let i = 0; i < 20; i++) {
+        const l = document.createElement('div');
+        l.className = 'linea-speed';
+        const h = Math.random() * 120 + 60;
+        l.style.height = h + 'px';
+        l.style.left = (Math.random() * 100) + '%';
+        l.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        l.style.animationDelay = (Math.random() * 4) + 's';
+        contenido.appendChild(l);
+    }
+})();
+</script>
+
+<section class="catalogo-layout" id="catalogo">
+    <div class="catalogo-izq">
+    <div class="cat-filtros">
+        <button class="marca-btn activa" onclick="window.filtrar('todos')">Todas</button>
+        <button class="marca-btn" onclick="window.filtrar('jordan')">Jordan</button>
+        <button class="marca-btn" onclick="window.filtrar('nike')">Nike</button>
+        <button class="marca-btn" onclick="window.filtrar('puma')">Puma</button>
+    </div>
+
+    <div class="grid-productos" id="grid">
+        {% for marca, productos in catalogo.items() %}
+            {% for producto in productos %}
+            <div class="producto-card" data-marca="{{ marca }}">
+                <div class="producto-img-wrapper"
+     onclick="window.abrirModal(this.dataset.id, this.dataset.nombre, parseInt(this.dataset.precio), this.dataset.imagen, this.dataset.marca)"
+     data-id="{{ producto.id }}"
+     data-nombre="{{ producto.nombre }}"
+     data-precio="{{ producto.precio }}"
+     data-imagen="{{ producto.imagen }}"
+     data-marca="{{ marca }}">
+                    <img src="/static/img/{{ producto.imagen }}" alt="{{ producto.nombre }}">
+                    <div class="tag-clic">VER DETALLES</div>
+                </div>
+                <div class="producto-info">
+                    <div class="producto-marca">{{ marca }}</div>
+                    <div class="producto-nombre">{{ producto.nombre }}</div>
+                    <div class="producto-precio">${{ "{:,.0f}".format(producto.precio).replace(",",".") }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        {% endfor %}
+    </div>
+    </div>
+
+    <!-- CARRITO FIJO DERECHA -->
+    <div class="carrito-panel" id="carrito-panel">
+        <div class="c-header">
+            <h2>CARRITO</h2>
+        </div>
+        <div class="c-items" id="c-items">
+            <div class="c-vacio" id="c-vacio">Tu carrito está vacío</div>
+        </div>
+        <div class="c-footer">
+            <div class="c-total"><span>TOTAL:</span> <span id="c-total-val">$0</span></div>
+            <div class="form-pago">
+                <input type="text" id="pago-nombre" placeholder="Nombre completo">
+                <input type="email" id="pago-correo" placeholder="Correo electrónico">
+                <input type="tel" id="pago-telefono" placeholder="Teléfono">
+                <button class="btn-agregar-def" onclick="window.pagar()">PROCEDER AL PAGO</button>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- MODAL -->
+<div class="modal-ver" id="modal-ver">
+    <div class="modal-bg" onclick="window.cerrarModal()"></div>
+    <div class="modal-contenido">
+        <button class="btn-cerrar-modal" onclick="window.cerrarModal()">✕</button>
+        <div class="modal-izq">
+            <img src="" id="m-img" alt="">
+        </div>
+        <div class="modal-der">
+            <div class="m-marca" id="m-marca"></div>
+            <div class="m-nombre" id="m-nombre"></div>
+            <div class="m-precio" id="m-precio"></div>
+            <div class="m-tallas-txt">Selecciona tu talla (EU)</div>
+            <div class="tallas-grid" id="tallas-grid"></div>
+            <div class="cantidad-box">
+                <button class="btn-cantidad" onclick="window.disminuirCantidad()">-</button>
+                <span id="cantidad-valor">1</span>
+                <button class="btn-cantidad" onclick="window.aumentarCantidad()">+</button>
+            </div>
+            <button class="btn-agregar-def" onclick="window.agregarAlCarrito()">AÑADIR AL CARRITO</button>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="toast" id="toast"></div>
+<div class="loading" id="loading">CONECTANDO...</div>
+
+<script>
+let carrito = [];
+let prodActual = null;
+let tallaSel = null;
+let cantidadSeleccionada = 1;
+
+const fMoney = (num) => num.toLocaleString('es-CL');
+
+// Filtrar por marca
+window.filtrar = function(marca) {
+    const botones = document.querySelectorAll('.marca-btn');
+    const tarjetas = document.querySelectorAll('.producto-card');
+
+    botones.forEach(b => {
+        b.classList.remove('activa');
+        if (b.textContent.toLowerCase() === marca || (marca === 'todos' && b.textContent === 'Todas')) {
+            b.classList.add('activa');
+        }
+    });
+
+    tarjetas.forEach(t => {
+        if (marca === 'todos' || t.dataset.marca === marca) {
+            t.style.display = 'block';
+        } else {
+            t.style.display = 'none';
+        }
+    });
+}
+
+// Abrir modal del producto
+window.abrirModal = function(id, nombre, precio, imagen, marca) {
+    prodActual = { id, nombre, precio, imagen, marca };
+    tallaSel = null;
+    cantidadSeleccionada = 1;
+    document.getElementById('cantidad-valor').textContent = 1;
+
+    document.getElementById('m-img').src = '/static/img/' + imagen;
+    document.getElementById('m-marca').textContent = marca;
+    document.getElementById('m-nombre').textContent = nombre;
+    document.getElementById('m-precio').textContent = '$' + fMoney(precio);
+
+    const grid = document.getElementById('tallas-grid');
+    grid.innerHTML = '';
+    [39, 40, 41, 42, 43, 44].forEach(t => {
+        const btn = document.createElement('button');
+        btn.className = 'btn-talla';
+        btn.textContent = t;
+        btn.onclick = () => {
+            document.querySelectorAll('.btn-talla').forEach(b => b.classList.remove('seleccionada'));
+            btn.classList.add('seleccionada');
+            tallaSel = t;
+        };
+        grid.appendChild(btn);
+    });
+
+    document.getElementById('modal-ver').classList.add('abierto');
+}
+
+window.cerrarModal = function() {
+    document.getElementById('modal-ver').classList.remove('abierto');
+}
+
+window.aumentarCantidad = function() {
+    cantidadSeleccionada++;
+    document.getElementById('cantidad-valor').textContent = cantidadSeleccionada;
+}
+
+window.disminuirCantidad = function() {
+    if (cantidadSeleccionada > 1) {
+        cantidadSeleccionada--;
+        document.getElementById('cantidad-valor').textContent = cantidadSeleccionada;
+    }
+}
+
+// Agregar al carrito (bug corregido)
+window.agregarAlCarrito = function() {
+    if (!tallaSel) {
+        mostrarToast('Selecciona una talla');
+        return;
+    }
+
+    const existe = carrito.find(i => i.id === prodActual.id && i.talla === tallaSel);
+    if (existe) {
+        existe.cantidad += cantidadSeleccionada;
+    } else {
+        carrito.push({ ...prodActual, talla: tallaSel, cantidad: cantidadSeleccionada });
+    }
+
+    window.actualizarCarrito();
+    window.cerrarModal();
+    mostrarToast('✓ Agregado al carrito');
+}
+
+window.actualizarCarrito = function() {
+    const contenedor = document.getElementById('c-items');
+    const vacio = document.getElementById('c-vacio');
+    contenedor.innerHTML = '';
+    let total = 0;
+    let qty = 0;
+
+    if (carrito.length === 0) {
+        contenedor.innerHTML = '<div class="c-vacio">Tu carrito está vacío</div>';
+        document.getElementById('c-total-val').textContent = '$0';
+        document.getElementById('cart-count').textContent = '(0)';
+        return;
+    }
+
+    carrito.forEach((item, index) => {
+        total += item.precio * item.cantidad;
+        qty += item.cantidad;
+
+        contenedor.innerHTML += `
+            <div class="c-item">
+                <img src="/static/img/${item.imagen}" alt="">
+                <div class="c-item-info">
+                    <div style="font-size:0.7rem; color:var(--color-primario); font-weight:700;">${item.marca.toUpperCase()}</div>
+                    <div class="c-item-nombre">${item.nombre}</div>
+                    <div style="font-size:0.8rem; margin-bottom:0.5rem; color:#A0A0A0;">Talla: ${item.talla} | Cant: ${item.cantidad}</div>
+                    <div class="c-item-precio">$${fMoney(item.precio * item.cantidad)}</div>
+                    <button style="background:none; border:none; color:#FF4C4C; cursor:pointer; font-size:0.75rem; margin-top:0.5rem; font-weight:600;" onclick="window.eliminarItem(${index})">✕ Eliminar</button>
+                </div>
+            </div>
+        `;
+    });
+
+    document.getElementById('c-total-val').textContent = '$' + fMoney(total);
+    document.getElementById('cart-count').textContent = '(' + qty + ')';
+}
+
+window.eliminarItem = function(index) {
+    carrito.splice(index, 1);
+    window.actualizarCarrito();
+}
+
+window.abrirCarrito = function() { document.getElementById('carrito-panel').classList.add('abierto'); }
+window.cerrarCarrito = function() { document.getElementById('carrito-panel').classList.remove('abierto'); }
+
+function mostrarToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('visible');
+    setTimeout(() => t.classList.remove('visible'), 3000);
+}
+
+// Pago con MercadoPago
+window.pagar = async function() {
+    if (carrito.length === 0) { mostrarToast('El carrito está vacío'); return; }
+
+    const nombre = document.getElementById('pago-nombre').value;
+    const correo = document.getElementById('pago-correo').value;
+    const telefono = document.getElementById('pago-telefono').value;
+
+    if (!nombre || !correo) { mostrarToast('Completa tus datos'); return; }
+
+    document.getElementById('loading').classList.add('visible');
+
+    try {
+        const respuesta = await fetch('/crear_pago', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                items: carrito.map(i => ({ nombre: i.nombre, precio: i.precio, cantidad: i.cantidad })),
+                cliente: { nombre, correo, telefono }
+            })
+        });
+
+        const data = await respuesta.json();
+
+        if (data.sandbox_init_point) {
+            window.location.href = data.sandbox_init_point;
+        } else if (data.init_point) {
+            window.location.href = data.init_point;
+        } else {
+            throw new Error('Error en el pago');
+        }
+
+    } catch(error) {
+        document.getElementById('loading').classList.remove('visible');
+        mostrarToast('Error al conectar con Mercado Pago');
+    }
+}
+</script>
+</body>
+</html>
